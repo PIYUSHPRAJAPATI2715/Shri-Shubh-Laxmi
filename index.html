@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shri Shubh Laxmi Moorti Kala Kendra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Poppins',sans-serif;background:#fff8f0;color:#333;scroll-behavior:smooth;}
+    header{position:sticky;top:0;z-index:1000;background:#7d0a0a;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:15px 50px;box-shadow:0 3px 8px rgba(0,0,0,.2);}
+    header h1{font-family:'Playfair Display',serif;font-size:1.6rem;}
+    nav a{color:#fff;text-decoration:none;margin:0 15px;font-weight:500;transition:.3s;}
+    nav a:hover{color:#f5d142;}
+    .cart{position:relative;cursor:pointer;}
+    .cart span{position:absolute;top:-8px;right:-10px;background:#f5d142;color:#000;border-radius:50%;padding:2px 6px;font-size:12px;font-weight:bold;}
+    .hero{height:400px;overflow:hidden;position:relative;}
+    .hero img{width:100%;height:400px;object-fit:cover;animation:slide 20s infinite;}
+    @keyframes slide{0%,20%{transform:translateX(0);}25%,45%{transform:translateX(-100%);}50%,70%{transform:translateX(-200%);}75%,95%{transform:translateX(-300%);}100%{transform:translateX(0);}}
+    .hero-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;text-align:center;text-shadow:2px 2px 6px rgba(0,0,0,0.6);}
+    .hero-text h2{font-size:2.2rem;font-family:'Playfair Display',serif;}
+    section{padding:70px 20px;text-align:center;}
+    section h2{font-size:2rem;color:#7d0a0a;font-family:'Playfair Display',serif;margin-bottom:30px;position:relative;}
+    section h2::after{content:"";display:block;width:80px;height:3px;background:#f5d142;margin:10px auto 0;}
+    .about{max-width:1000px;margin:auto;font-size:1.1rem;line-height:1.6;color:#444;}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;max-width:1100px;margin:auto;}
+    .product{background:#fff;padding:20px;border-radius:15px;box-shadow:0 6px 15px rgba(0,0,0,0.1);transition:transform .4s,box-shadow .4s;}
+    .product:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 12px 25px rgba(0,0,0,0.2);}
+    .product img{width:100%;height:250px;object-fit:contain;margin-bottom:15px;}
+    .product h3{font-size:1.2rem;margin:10px 0;}
+    .product p{font-size:.9rem;color:#666;}
+    .product button{margin-top:10px;padding:10px 20px;border:none;background:#7d0a0a;color:#fff;border-radius:30px;cursor:pointer;transition:.3s;}
+    .product button:hover{background:#f5d142;color:#000;}
+    .feedback{max-width:800px;margin:auto;}
+    .testimonial{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.1);margin:15px;animation:fadeIn 2s;}
+    .testimonial p{font-style:italic;margin-bottom:10px;}
+    .testimonial h4{color:#7d0a0a;font-weight:600;}
+    .contact-info{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px;margin:auto;}
+    .contact-info div{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+    iframe{border-radius:12px;margin-top:20px;}
+    footer{background:#7d0a0a;color:#fff;text-align:center;padding:20px;}
+    /* CART MODAL */
+    #cartModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);align-items:center;justify-content:center;}
+    .cart-box{background:#fff;padding:25px;border-radius:12px;width:90%;max-width:500px;max-height:90%;overflow-y:auto;}
+    .cart-item{display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:10px;border-bottom:1px solid #eee;}
+    .cart-item h4{margin:0;font-size:1rem;}
+    .qty-controls button{background:#7d0a0a;color:#fff;border:none;padding:4px 10px;margin:0 5px;border-radius:6px;cursor:pointer;}
+    .qty-controls span{font-weight:bold;}
+    .checkout-btn{margin-top:15px;padding:12px;width:100%;border:none;background:#f5d142;color:#000;border-radius:30px;font-weight:bold;cursor:pointer;transition:.3s;}
+    .checkout-btn:hover{background:#7d0a0a;color:#fff;}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🪔 Shri Shubh Laxmi</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="cart" onclick="toggleCart()">🛒<span id="cartCount">0</span></div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="https://qliqo.in/gallery_images/6227_896_product.jpg" alt="Banner1">
+  <div class="hero-text"><h2>Divine Marble & Fiber Idols</h2><p>Crafted with love in Jaipur & Ujjain</p></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Us</h2>
+  <div class="about" data-aos="fade-up">
+    <p>At Shri Shubh Laxmi Moorti Kala Kendra, we specialize in crafting and selling premium quality marble, brass, and fiber moortis of Hindu deities. With years of expertise, our artisans ensure each idol radiates divinity, grace, and intricate craftsmanship. We deliver across India and abroad, bringing blessings to every home and temple.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <h2>Our Products</h2>
+  <div class="products">
+    <div class="product" data-aos="zoom-in"><img src="https://ekaahandicrafts.com/cdn/shop/products/1_3d6b5edc-ed5d-46d2-8b47-77fbbc80d9d3.png?v=1649411894"><h3>Goddess Laxmi</h3><p>Hand-painted marble idol with gold finish.</p><strong>₹1</strong><br><button onclick="addToCart('Laxmi',1)">Add to Cart</button></div>
+    <div class="product" data-aos="zoom-in"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNd842YZsqKN9PBtFFY36DnMRfq_BeLpdfOg&s"><h3>Ganesh Murti</h3><p>Fiber idol, lightweight & detailed.</p><strong>₹1299</strong><br><button onclick="addToCart('Ganesh',1299)">Add to Cart</button></div>
+    <div class="product" data-aos="zoom-in"><img src="https://cdn.thestonestudio.in/wp-content/uploads/2022/11/shiva-marble-statue.png"><h3>Shiva Murti</h3><p>Marble finish with antique detailing.</p><strong>₹3499</strong><br><button onclick="addToCart('Shiva',3499)">Add to Cart</button></div>
+    <div class="product" data-aos="zoom-in"><img src="https://m.media-amazon.com/images/I/71aqIrnovsL.jpg"><h3>Krishna Murti</h3><p>Hand-painted Krishna idol.</p><strong>₹1799</strong><br><button onclick="addToCart('Krishna',1799)">Add to Cart</button></div>
+    <div class="product" data-aos="zoom-in"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAQcaGdNmAHWe9oZTY2fOMFjPJjssuKg4GWw&s"><h3>Ram Darbar</h3><p>Complete family set in marble.</p><strong>₹5999</strong><br><button onclick="addToCart('Ram Darbar',5999)">Add to Cart</button></div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <h2>What Our Customers Say</h2>
+  <div class="feedback">
+    <div class="testimonial" data-aos="fade-right"><p>"Beautiful idols with divine detailing. Must buy for every temple!"</p><h4>- Ramesh, Jaipur</h4></div>
+    <div class="testimonial" data-aos="fade-left"><p>"High quality moortis at best price. Loved the Ganesh idol."</p><h4>- Priya, Delhi</h4></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-info">
+    <div data-aos="fade-up">
+      <h3>Main Office</h3>
+      <p>2304, Bhindo Ka Rasta Fast Crossing<br>Chandpole Bazar, Jaipur 302001</p>
+      <p>📞 9602789499 / 8949643842 / 7412921414 / 9352779458</p>
+      <p>✉️ shubhlaxmimoorti@gmail.com</p>
+    </div>
+    <div data-aos="fade-up">
+      <h3>Branch Office</h3>
+      <p>Laxmi Moorti Bhandar<br>Dhaba Road, Mava Bajar, Ujjain, Madhya Pradesh</p>
+    </div>
+  </div>
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3562.226830189925!2d75.79069437547897!3d26.762861876733943!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db4fd6fd1bbd3%3A0x3d0b7e5c7e3f0ad9!2sChandpole%20Bazar%2C%20Jaipur!5e0!3m2!1sen!2sin!4v1694675947348!5m2!1sen!2sin" width="100%" height="250" allowfullscreen loading="lazy"></iframe>
+</section>
+
+<footer>
+  <p>© 2025 Shri Shubh Laxmi Moorti Kala Kendra | All Rights Reserved</p>
+</footer>
+
+<!-- CART MODAL -->
+<div id="cartModal">
+  <div class="cart-box">
+    <span style="float:right;cursor:pointer;color:red;font-weight:bold;" onclick="toggleCart()">✖</span>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3>Total: ₹<span id="cartTotal">0</span></h3>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Pay</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>AOS.init();</script>
+<script>
+let cart=[];
+function addToCart(name,price){
+  let item=cart.find(i=>i.name===name);
+  if(item){item.qty++;}
+  else{cart.push({name,price,qty:1});}
+  document.getElementById("cartCount").innerText=cart.reduce((a,b)=>a+b.qty,0);
+  renderCart();
+}
+function toggleCart(){
+  let modal=document.getElementById("cartModal");
+  modal.style.display=(modal.style.display==='flex'?'none':'flex');
+  modal.style.alignItems="center";modal.style.justifyContent="center";
+}
+function updateQty(name,delta){
+  let item=cart.find(i=>i.name===name);
+  if(item){
+    item.qty+=delta;
+    if(item.qty<=0){cart=cart.filter(i=>i.name!==name);}
+  }
+  document.getElementById("cartCount").innerText=cart.reduce((a,b)=>a+b.qty,0);
+  renderCart();
+}
+function renderCart(){
+  let html="";let total=0;
+  cart.forEach(c=>{
+    total+=c.price*c.qty;
+    html+=`<div class="cart-item">
+             <h4>${c.name}</h4>
+             <div class="qty-controls">
+               <button onclick="updateQty('${c.name}',-1)">-</button>
+               <span>${c.qty}</span>
+               <button onclick="updateQty('${c.name}',1)">+</button>
+             </div>
+             <p>₹${c.price*c.qty}</p>
+           </div>`;
+  });
+  document.getElementById("cartItems").innerHTML=html||"<p>Cart empty!</p>";
+  document.getElementById("cartTotal").innerText=total;
+}
+function checkout(){
+  if(cart.length===0){alert("Cart is empty!");return;}
+  let total=cart.reduce((a,b)=>a+b.price*b.qty,0);
+  var options = {
+    "key": "rzp_live_LNZR89JqwRgbmd", // Replace with your Razorpay Key
+    "amount": total*100,
+    "currency": "INR",
+    "name": "Shri Shubh Laxmi Moorti Kala Kendra",
+    "description": "Purchase of Idols",
+    "handler": function (response){
+        alert("Payment successful! Payment ID: "+response.razorpay_payment_id);
+        cart=[];renderCart();document.getElementById("cartCount").innerText=0;toggleCart();
+    },
+    "theme": {"color": "#7d0a0a"}
+  };
+  var rzp1 = new Razorpay(options);
+  rzp1.open();
+}
+</script>
+</body>
+</html>
